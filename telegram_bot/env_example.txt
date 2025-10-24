@@ -1,0 +1,12 @@
+# DexRay Telegram Bot Configuration
+# Copy this file to .env and fill in your values
+
+# Telegram Bot Token (get from @BotFather)
+TELEGRAM_BOT_TOKEN=your_bot_token_here
+
+# Optional: Logging level (DEBUG, INFO, WARNING, ERROR)
+LOG_LEVEL=INFO
+
+# Optional: Custom paths (if different from defaults)
+# MODELS_DIR=/path/to/models
+# TEMP_DIR=/path/to/temp

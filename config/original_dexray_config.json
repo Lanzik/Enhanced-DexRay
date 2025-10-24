@@ -1,0 +1,68 @@
+{
+  "project_info": {
+    "name": "Original DexRay Training",
+    "version": "1.0.0",
+    "description": "Training with Original DexRay Architecture",
+    "author": "Your Name"
+  },
+  "download": {
+    "enabled": true,
+    "api_key": "008f973e2287b00a8947cfdf32116b2dab0e8903025acfc4696a0cf5243a1826",
+    "base_url": "https://androzoo.uni.lu/api/download",
+    "hash_files": {
+      "malware": "../malware_hashes.txt",
+      "goodware": "../goodware_hashes.txt"
+    },
+    "max_per_category": 1500,
+    "max_workers": 4,
+    "timeout": 300,
+    "retry_attempts": 3
+  },
+  "preprocessing": {
+    "image_size": 64,
+    "representation": "grayscale",
+    "normalize": true,
+    "output_format": "png"
+  },
+  "training": {
+    "architecture": "original_dexray",
+    "input_shape": [
+      4096,
+      1
+    ],
+    "batch_size": 32,
+    "epochs": 50,
+    "learning_rate": 0.001,
+    "optimizer": "adam",
+    "loss_function": "binary_crossentropy",
+    "validation_split": 0.2,
+    "test_split": 0.2,
+    "random_state": 42,
+    "callbacks": {
+      "early_stopping": {
+        "enabled": true,
+        "monitor": "val_accuracy",
+        "patience": 10,
+        "restore_best_weights": true
+      },
+      "model_checkpoint": {
+        "enabled": true,
+        "monitor": "val_accuracy",
+        "save_best_only": true,
+        "filepath": "models/best_original_dexray_model.h5"
+      }
+    }
+  },
+  "paths": {
+    "raw_apks": "data/raw_apks",
+    "images": "data/images",
+    "models": "models",
+    "results": "results",
+    "logs": "logs"
+  },
+  "system": {
+    "gpu_enabled": true,
+    "max_workers": 4,
+    "logging_level": "INFO"
+  }
+}
